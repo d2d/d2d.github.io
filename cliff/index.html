@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>New England's Demographic Cliff · David Shettler</title>
+<meta name="description" content="U.S. births peaked in 2007 and never recovered. Eighteen years later that peak is on campus, and every class behind it is smaller. New England, with the lowest fertility in the nation, reached the edge first.">
+<meta name="author" content="David Shettler">
+<link rel="canonical" href="https://shettler.name/cliff/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="shettler.name">
+<meta property="og:url" content="https://shettler.name/cliff/">
+<meta property="og:title" content="Every freshman through 2043 has already been born">
+<meta property="og:description" content="U.S. births peaked in 2007 and never recovered. Eighteen years later that peak is on campus, and every class behind it is smaller. New England, with the lowest fertility in the nation, reached the edge first.">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Public+Sans:wght@400;500;600;700&display=swap">
+<style>
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+img{max-width:100%}
+[hidden]:not([hidden=until-found i]){display:none!important}
+.home{max-width:1120px;margin:0 auto;padding:18px clamp(16px,4vw,40px) 0;font-size:13px;font-weight:600;letter-spacing:.03em}
+.home a{color:var(--ink2);text-decoration:none}
+.home a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+</style>
+<style>
+:root{
+  --ground:#eef1f0; --surface:#fbfcfb; --ink:#0f1c1a; --ink2:#46524f; --muted:#75807d;
+  --grid:#dfe4e2; --axis:#b9c2bf; --border:rgba(15,28,26,.13);
+  --s1:#2a78d6; --s2:#eb6834; --ref:#8d9693;
+  --band:rgba(235,104,52,.09); --band-edge:rgba(235,104,52,.45);
+  --wash:rgba(42,120,214,.10); --chip:#f1f4f3; --tip:#0f1c1a; --tip-ink:#fbfcfb;
+  --serif:"Newsreader","Iowan Old Style",Georgia,serif;
+  --sans:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#0c1211; --surface:#151b1a; --ink:#f2f5f4; --ink2:#bcc6c3; --muted:#8b9693;
+    --grid:#232b29; --axis:#3a4441; --border:rgba(255,255,255,.12);
+    --s1:#3987e5; --s2:#d95926; --ref:#77827f;
+    --band:rgba(217,89,38,.13); --band-edge:rgba(217,89,38,.6);
+    --wash:rgba(57,135,229,.14); --chip:#1d2523; --tip:#f2f5f4; --tip-ink:#0c1211;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0c1211; --surface:#151b1a; --ink:#f2f5f4; --ink2:#bcc6c3; --muted:#8b9693;
+  --grid:#232b29; --axis:#3a4441; --border:rgba(255,255,255,.12);
+  --s1:#3987e5; --s2:#d95926; --ref:#77827f;
+  --band:rgba(217,89,38,.13); --band-edge:rgba(217,89,38,.6);
+  --wash:rgba(57,135,229,.14); --chip:#1d2523; --tip:#f2f5f4; --tip-ink:#0c1211;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:clamp(16px,4vw,40px);padding-block:clamp(28px,5vw,64px);display:flex;flex-direction:column;gap:clamp(40px,6vw,72px)}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(38px,6.4vw,76px);line-height:1.02;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1 em{font-style:italic;color:var(--s2)}
+h2{font-family:var(--serif);font-weight:500;font-size:clamp(26px,3.4vw,38px);line-height:1.12;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h3{font-size:15px;font-weight:700;margin:0}
+p{margin:0}
+.dek{font-family:var(--serif);font-size:clamp(19px,2.1vw,24px);line-height:1.4;color:var(--ink2);max-width:40em}
+.prose{max-width:66ch;color:var(--ink2);display:flex;flex-direction:column;gap:12px}
+.prose strong{color:var(--ink);font-weight:600}
+header{display:flex;flex-direction:column;gap:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));border-top:2px solid var(--ink);margin-top:12px}
+.stat{padding:16px 20px 4px 0;display:flex;flex-direction:column;gap:4px;border-bottom:1px solid var(--border)}
+.stat .n{font-size:clamp(34px,4vw,46px);font-weight:700;letter-spacing:-.02em;line-height:1.05}
+.stat .l{font-size:13.5px;color:var(--ink2);line-height:1.4;padding-bottom:14px}
+.stat .l b{color:var(--ink);font-weight:600}
+section{display:flex;flex-direction:column;gap:22px}
+.sechead{display:flex;flex-direction:column;gap:10px}
+.fig{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:clamp(14px,2.4vw,26px);display:flex;flex-direction:column;gap:14px}
+.fig-title{display:flex;flex-direction:column;gap:3px}
+.fig-title p{font-size:13.5px;color:var(--ink2);max-width:80ch}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--ink2)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{display:inline-block;width:18px;height:0;border-top:2px solid var(--c)}
+.legend i.dash{border-top-style:dashed}
+.legend i.sq{width:10px;height:10px;border:0;border-radius:2px;background:var(--c)}
+.legend i.bandsw{width:14px;height:10px;border:0;background:var(--band);border-left:2px solid var(--band-edge)}
+.chart{width:100%;position:relative}
+.chart svg{display:block;overflow:visible}
+.chart text{font-family:var(--sans);font-size:11.5px;fill:var(--muted);font-variant-numeric:tabular-nums}
+.chart text.lbl{fill:var(--ink2);font-size:12px}
+.chart text.strong{fill:var(--ink);font-weight:600;font-size:12.5px}
+.src{font-size:12px;color:var(--muted);line-height:1.45}
+.src a,.sources a{color:inherit}
+/* cohort picker */
+.picker{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;border-top:1px solid var(--border);padding-top:16px}
+.picker label{font-size:13px;font-weight:600;color:var(--ink2)}
+.picker input[type=range]{width:100%;accent-color:var(--s2);height:28px}
+.picker input:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--s1);outline-offset:3px}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px 24px}
+.readout div{display:flex;flex-direction:column;gap:1px}
+.readout .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;font-weight:600}
+.readout .v{font-size:24px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.readout .s{font-size:12.5px;color:var(--ink2)}
+/* small multiples */
+.multiples{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px 26px}
+@media (min-width:520px){.multi:first-child{grid-column:span 2}}
+.multi h3{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-top:1px solid var(--axis);padding-top:8px}
+.multi h3 span{font-weight:500;color:var(--ink2);font-size:12.5px;font-variant-numeric:tabular-nums}
+/* html bars */
+.bars{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:7px 14px;align-items:center;font-size:13.5px}
+.bars .name{color:var(--ink2);white-space:nowrap}
+.bars .name.hl{color:var(--ink);font-weight:600}
+.bars .track{position:relative;height:20px}
+.bars .bar{position:absolute;top:3px;height:14px;background:var(--c);border-radius:0 4px 4px 0}
+.bars .bar.neg{border-radius:4px 0 0 4px}
+.bars .val{position:absolute;top:0;line-height:20px;font-size:12.5px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bars .zero{position:absolute;top:-4px;bottom:-4px;width:1px;background:var(--axis)}
+.bars .rule{position:absolute;top:-4px;bottom:-4px;width:0;border-left:2px dotted var(--ink2)}
+.bars .track:hover .bar,.bars .track:focus .bar{filter:brightness(1.12)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:22px}
+/* closures timeline */
+.tl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:0 16px}
+.tl .yr{font-weight:700;font-size:15px;padding:10px 0;border-top:1px solid var(--grid);font-variant-numeric:tabular-nums;display:flex;flex-direction:column}
+.tl .yr small{font-weight:500;color:var(--muted);font-size:11.5px}
+.tl .row{display:flex;flex-wrap:wrap;gap:6px;padding:10px 0;border-top:1px solid var(--grid)}
+.chipx{display:inline-flex;align-items:center;gap:7px;background:var(--chip);border-radius:3px;padding:4px 9px 4px 7px;font-size:12.5px;color:var(--ink);line-height:1.3}
+.chipx i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--c)}
+.chipx.m i{border-radius:1px;transform:rotate(45deg) scale(.9)}
+.chipx small{color:var(--muted);font-size:11px;font-weight:600;letter-spacing:.04em}
+.chipx em{font-style:normal;color:var(--ink2);font-size:11.5px}
+/* tables */
+details.tbl{font-size:12.5px;color:var(--ink2)}
+details.tbl summary{cursor:pointer;font-weight:600;width:max-content;color:var(--ink2)}
+.tscroll{overflow-x:auto;margin-top:10px;max-height:340px;overflow-y:auto;border:1px solid var(--grid);border-radius:4px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:5px 10px;text-align:right;border-bottom:1px solid var(--grid);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{position:sticky;top:0;background:var(--surface);color:var(--ink);font-weight:600}
+.findings{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 36px}
+.finding{border-top:1px solid var(--axis);padding:14px 0 20px;display:flex;flex-direction:column;gap:6px}
+.finding .n{font-size:28px;font-weight:700;letter-spacing:-.01em;line-height:1.1}
+.finding p{font-size:14px;color:var(--ink2)}
+.finding cite{font-style:normal;font-size:12px;color:var(--muted)}
+.sources{font-size:12.5px;color:var(--ink2);border-top:2px solid var(--ink);padding-top:18px;display:flex;flex-direction:column;gap:10px}
+.sources ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px;max-width:95ch}
+#tip{position:fixed;z-index:10;pointer-events:none;background:var(--tip);color:var(--tip-ink);border-radius:5px;padding:8px 11px;font-size:12.5px;line-height:1.45;max-width:260px;box-shadow:0 6px 22px rgba(0,0,0,.22);font-variant-numeric:tabular-nums}
+#tip b{display:block;font-size:12px;opacity:.75;font-weight:600;margin-bottom:2px}
+#tip .r{display:flex;justify-content:space-between;gap:14px}
+#tip .r span:first-child{display:inline-flex;align-items:center;gap:6px}
+#tip .r i{width:8px;height:8px;border-radius:50%;background:var(--c);display:inline-block}
+@media (prefers-reduced-motion:no-preference){.bars .bar{transition:filter .15s}}
+</style>
+</head>
+<body>
+<nav class="home"><a href="/">&larr; shettler.name</a></nav>
+<div class="wrap">
+<header>
+  <div class="kicker">Births, high-school graduates &amp; college demand · 2000 – 2043</div>
+  <h1>Every freshman through 2043 <em>has already been born.</em></h1>
+  <p class="dek">U.S. births peaked in 2007 and never recovered. Eighteen years later, that peak is walking onto campus — and every class behind it is smaller. New England, with the lowest fertility in the nation and one of its densest clusters of tuition-dependent colleges, reached the edge first.</p>
+  <div class="stats" id="stats"></div>
+</header>
+
+<section>
+  <div class="sechead">
+    <div class="kicker">The 18-year pipeline</div>
+    <h2>Shift the birth record forward eighteen years and you are reading the admissions forecast</h2>
+    <div class="prose"><p>Births are the one enrollment input that is known, not modeled. A child born in 2007 turned 18 in 2025; a child born in <span data-v="lastBirthYear"></span> turns 18 in <span data-v="lastEntryYear"></span>. Migration and graduation rates move the totals at the margin, but the shape below is locked in. <strong>Drag the slider to pick an entering class.</strong></p></div>
+  </div>
+  <div class="fig">
+    <div class="fig-title"><h3>U.S. births by year — and the year each cohort turns 18</h3><p>Registered live births, United States. The y-axis starts at 3.4 million to make year-to-year change legible; the full decline from peak is <span data-v="usDropPct"></span>.</p></div>
+    <div class="legend"><span><i style="--c:var(--s1)"></i>Births (NCHS)</span><span><i class="bandsw"></i>Cohorts arriving on campus 2026 – <span data-v="lastEntryYear"></span></span></div>
+    <div class="chart" id="c-pipeline"></div>
+    <div class="picker">
+      <label for="cohort">Entering class: fall <output id="cohort-out"></output></label>
+      <input type="range" id="cohort" step="1">
+      <div class="readout" id="readout"></div>
+    </div>
+    <details class="tbl" id="t-pipeline"><summary>View data table</summary></details>
+    <p class="src" id="src-pipeline"></p>
+  </div>
+</section>
+
+<section>
+  <div class="sechead">
+    <div class="kicker">From births to diplomas</div>
+    <h2>High-school graduates peaked in 2025. The projection runs downhill to 2041.</h2>
+    <div class="prose" id="prose-wiche"></div>
+  </div>
+  <div class="fig">
+    <div class="fig-title"><h3>U.S. high-school graduates, public + private</h3><p>WICHE, <i>Knocking at the College Door</i>, 11th edition (December 2024). Reported counts, then projections built from births and grade-to-grade progression.</p></div>
+    <div class="legend"><span><i style="--c:var(--s1)"></i>Reported</span><span><i class="dash" style="--c:var(--s2)"></i>Projected</span></div>
+    <div class="chart" id="c-wiche"></div>
+    <details class="tbl" id="t-wiche"><summary>View data table</summary></details>
+    <p class="src" id="src-wiche"></p>
+  </div>
+</section>
+
+<section>
+  <div class="sechead">
+    <div class="kicker">The regional picture</div>
+    <h2>New England reached the edge first — and has the lowest fertility in the country</h2>
+    <div class="prose" id="prose-ne"></div>
+  </div>
+  <div class="fig">
+    <div class="fig-title"><h3>Births indexed to 2007 = 100, by state</h3><p>Each panel shares one scale. The gray line is the United States; the end label is the state's change since 2007.</p></div>
+    <div class="legend"><span><i style="--c:var(--s1)"></i>State / region</span><span><i style="--c:var(--ref)"></i>United States</span></div>
+    <div class="multiples" id="c-multiples"></div>
+    <details class="tbl" id="t-multiples"><summary>View data table (births, not indexed)</summary></details>
+    <p class="src" id="src-ne"></p>
+  </div>
+  <div class="fig">
+    <div class="fig-title"><h3>New England high-school graduates, public + private</h3><p>Six-state total. The region's classes peaked in 2013; the projection loses another 17,000 graduates a year between 2025 and 2041.</p></div>
+    <div class="legend"><span><i style="--c:var(--s1)"></i>Reported</span><span><i class="dash" style="--c:var(--s2)"></i>Projected</span></div>
+    <div class="chart" id="c-wne"></div>
+    <details class="tbl" id="t-wne"><summary>View data table</summary></details>
+    <p class="src" id="src-wne"></p>
+  </div>
+  <div class="two">
+    <div class="fig">
+      <div class="fig-title"><h3 id="h-wstates">Projected change in high-school graduates</h3><p id="p-wstates"></p></div>
+      <div class="bars" id="c-wstates"></div>
+      <details class="tbl" id="t-wstates"><summary>View data table</summary></details>
+      <p class="src" id="src-wstates"></p>
+    </div>
+    <div class="fig">
+      <div class="fig-title"><h3 id="h-tfr">Total fertility rate</h3><p id="p-tfr"></p></div>
+      <div class="bars" id="c-tfr"></div>
+      <details class="tbl" id="t-tfr"><summary>View data table</summary></details>
+      <p class="src" id="src-tfr"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sechead">
+    <div class="kicker">What it has already cost</div>
+    <h2>The contraction is not a forecast here. It has a roll call.</h2>
+    <div class="prose" id="prose-closures"></div>
+  </div>
+  <div class="fig">
+    <div class="fig-title"><h3>New England college closures and mergers by year</h3><p>Year the institution ceased independent operation. Not exhaustive; every entry verified against news or regulator records.</p></div>
+    <div class="legend"><span><i class="sq" style="--c:var(--s2);border-radius:50%"></i>Closed</span><span><i class="sq" style="--c:var(--s1);transform:rotate(45deg) scale(.85);border-radius:1px"></i>Merged or absorbed</span></div>
+    <div class="tl" id="c-closures"></div>
+    <p class="src" id="src-closures"></p>
+  </div>
+  <div class="findings" id="findings"></div>
+</section>
+
+<footer class="sources">
+  <h3>Method &amp; sources</h3>
+  <div class="prose" id="method"></div>
+  <ul id="sources"></ul>
+</footer>
+</div>
+<div id="tip" hidden></div>
+
+<script>
+const D = /*DATA*/{"usBirths":{"2002":4021726,"2003":4089950,"2004":4112052,"2005":4138349,"2006":4265555,"2007":4316233,"2008":4247694,"2009":4130665,"2010":3999386,"2011":3953590,"2012":3952841,"2013":3932181,"2014":3988076,"2015":3978497,"2016":3945875,"2017":3855500,"2018":3791712,"2019":3747540,"2020":3613647,"2021":3664292,"2022":3667758,"2023":3596017,"2025":3606400,"2000":4058814,"2001":4025933,"2024":3628934},"usBirthsProvisional":[2025],"usTFR":{"2000":2.056,"2001":2.03,"2002":2.02,"2003":2.047,"2004":2.051,"2005":2.057,"2006":2.108,"2007":2.12,"2008":2.072,"2009":2.002,"2010":1.931,"2011":1.894,"2012":1.88,"2013":1.857,"2014":1.862,"2015":1.843,"2016":1.82,"2017":1.765,"2018":1.729,"2019":1.706,"2020":1.641,"2021":1.664,"2022":1.656,"2023":1.621},"neBirths":{"CT":{"2002":42001,"2003":42873,"2004":42095,"2005":41718,"2006":41820,"2007":41660,"2008":40399,"2009":38896,"2010":37708,"2011":37281,"2012":36539,"2013":36085,"2014":36285,"2015":35746,"2016":36015,"2017":35221,"2018":34725,"2019":34258,"2020":33460,"2021":35670,"2022":35332,"2023":34559,"2024":34599},"ME":{"2002":13559,"2003":13855,"2004":13944,"2005":14112,"2006":14151,"2007":14120,"2008":13609,"2009":13470,"2010":12970,"2011":12704,"2012":12798,"2013":12776,"2014":12698,"2015":12607,"2016":12705,"2017":12298,"2018":12311,"2019":11779,"2020":11539,"2021":12006,"2022":12093,"2023":11627,"2024":11601},"MA":{"2002":80645,"2003":80184,"2004":78484,"2005":76865,"2006":77676,"2007":77967,"2008":77022,"2009":75016,"2010":72865,"2011":73166,"2012":72439,"2013":71788,"2014":71908,"2015":71492,"2016":71317,"2017":70702,"2018":69109,"2019":69117,"2020":66428,"2021":69137,"2022":68584,"2023":67093,"2024":68184},"NH":{"2002":14442,"2003":14393,"2004":14565,"2005":14420,"2006":14378,"2007":14168,"2008":13683,"2009":13377,"2010":12874,"2011":12851,"2012":12352,"2013":12396,"2014":12302,"2015":12433,"2016":12267,"2017":12116,"2018":11995,"2019":11839,"2020":11791,"2021":12625,"2022":12077,"2023":11936,"2024":11770},"RI":{"2002":12894,"2003":13209,"2004":12779,"2005":12697,"2006":12372,"2007":12376,"2008":12048,"2009":11442,"2010":11177,"2011":10960,"2012":10926,"2013":10809,"2014":10823,"2015":10993,"2016":10798,"2017":10638,"2018":10506,"2019":10175,"2020":10101,"2021":10464,"2022":10269,"2023":9805,"2024":10009},"VT":{"2002":6387,"2003":6589,"2004":6599,"2005":6295,"2006":6511,"2007":6513,"2008":6339,"2009":6110,"2010":6223,"2011":6078,"2012":6009,"2013":5975,"2014":6130,"2015":5903,"2016":5756,"2017":5655,"2018":5432,"2019":5361,"2020":5133,"2021":5384,"2022":5316,"2023":5065,"2024":5023}},"stateNames":{"CT":"Connecticut","ME":"Maine","MA":"Massachusetts","NH":"New Hampshire","RI":"Rhode Island","VT":"Vermont"},"indexFrom":2002,"defaultCohort":2038,"wiche":{"actual":[[2009,3347948],[2010,3421490],[2011,3446268],[2012,3453337],[2013,3475016],[2014,3497898],[2015,3557045],[2016,3607199],[2017,3657868],[2018,3732335],[2019,3742958],[2020,3755447],[2021,3709547],[2022,3752451],[2023,3761489]],"projected":[[2024,3763336],[2025,3857783],[2026,3841094],[2027,3764007],[2028,3688623],[2029,3675987],[2030,3643801],[2031,3641127],[2032,3665492],[2033,3642164],[2034,3726657],[2035,3633730],[2036,3565658],[2037,3508531],[2038,3382147],[2039,3440434],[2040,3443358],[2041,3373947]]},"wicheNE":{"actual":[[2009,170986],[2010,170864],[2011,172616],[2012,172888],[2013,173435],[2014,172530],[2015,169428],[2016,170310],[2017,169795],[2018,171454],[2019,171947],[2020,170634],[2021,169663],[2022,169928],[2023,166195]],"projected":[[2024,164478],[2025,169748],[2026,167369],[2027,163293],[2028,159647],[2029,159379],[2030,158259],[2031,159073],[2032,159417],[2033,160338],[2034,164203],[2035,160099],[2036,157190],[2037,155083],[2038,150833],[2039,158636],[2040,156719],[2041,152747]]},"wicheStates":[{"name":"Connecticut","pct":-7.1,"from":45634,"to":42405,"ref":false,"fromLabel":"Class of 2025","toLabel":"Class of 2041"},{"name":"Maine","pct":-9.5,"from":14056,"to":12718,"ref":false,"fromLabel":"Class of 2025","toLabel":"Class of 2041"},{"name":"Massachusetts","pct":-9.7,"from":76935,"to":69464,"ref":false,"fromLabel":"Class of 2025","toLabel":"Class of 2041"},{"name":"New Hampshire","pct":-15.3,"from":16484,"to":13964,"ref":false,"fromLabel":"Class of 2025","toLabel":"Class of 2041"},{"name":"Rhode Island","pct":-17.8,"from":11551,"to":9492,"ref":false,"fromLabel":"Class of 2025","toLabel":"Class of 2041"},{"name":"Vermont","pct":-15.3,"from":5807,"to":4921,"ref":false,"fromLabel":"Class of 2025","toLabel":"Class of 2041"},{"name":"New England","pct":-10.0,"from":169748,"to":152747,"ref":false,"fromLabel":"Class of 2025","toLabel":"Class of 2041"},{"name":"New York","pct":-27.0,"from":206184,"to":150533,"ref":true,"fromLabel":"Class of 2025","toLabel":"Class of 2041"},{"name":"Pennsylvania","pct":-14.8,"from":137304,"to":116928,"ref":true,"fromLabel":"Class of 2025","toLabel":"Class of 2041"},{"name":"New Jersey","pct":-2.8,"from":111084,"to":107973,"ref":true,"fromLabel":"Class of 2025","toLabel":"Class of 2041"},{"name":"Northeast (WICHE)","pct":-16.8,"from":622857,"to":518267,"ref":true,"fromLabel":"Class of 2025","toLabel":"Class of 2041"},{"name":"United States","pct":-12.5,"from":3857783,"to":3373947,"ref":true,"fromLabel":"Class of 2025","toLabel":"Class of 2041"},{"name":"South","pct":-2.8,"from":1522182,"to":1479933,"ref":true,"fromLabel":"Class of 2025","toLabel":"Class of 2041"},{"name":"Midwest","pct":-17.5,"from":773993,"to":638923,"ref":true,"fromLabel":"Class of 2025","toLabel":"Class of 2041"},{"name":"West","pct":-20.4,"from":936104,"to":745295,"ref":true,"fromLabel":"Class of 2025","toLabel":"Class of 2041"}],"tfr":[{"name":"Vermont","v":1.27,"rank":"lowest in U.S."},{"name":"Rhode Island","v":1.33,"rank":"2nd lowest"},{"name":"New Hampshire","v":1.35,"rank":"3rd lowest"},{"name":"Massachusetts","v":1.38,"rank":"5th lowest, tie"},{"name":"Maine","v":1.38,"rank":"5th lowest, tie"},{"name":"Connecticut","v":1.48,"rank":"9th lowest, tie"},{"name":"United States","v":1.6,"ref":true}],"tfrUnit":"Births per woman, 2024","tfrRule":{"v":2.1},"closures":[{"name":"Marian Court College","state":"MA","year":2015,"type":"closed","note":""},{"name":"Burlington College","state":"VT","year":2016,"type":"closed","note":""},{"name":"Mount Washington College","state":"NH","year":2016,"type":"closed","note":"for-profit"},{"name":"Boston Conservatory","state":"MA","year":2016,"type":"merged","note":"→ Berklee"},{"name":"Daniel Webster College","state":"NH","year":2017,"type":"closed","note":""},{"name":"New England Institute of Art","state":"MA","year":2017,"type":"closed","note":"for-profit"},{"name":"Mount Ida College","state":"MA","year":2018,"type":"closed","note":"campus → UMass Amherst"},{"name":"Atlantic Union College","state":"MA","year":2018,"type":"closed","note":""},{"name":"Lincoln College of New England","state":"CT","year":2018,"type":"closed","note":""},{"name":"Wheelock College","state":"MA","year":2018,"type":"merged","note":"→ Boston University"},{"name":"St. Vincent's College","state":"CT","year":2018,"type":"merged","note":"→ Sacred Heart"},{"name":"Newbury College","state":"MA","year":2019,"type":"closed","note":""},{"name":"Green Mountain College","state":"VT","year":2019,"type":"closed","note":""},{"name":"Southern Vermont College","state":"VT","year":2019,"type":"closed","note":""},{"name":"College of St. Joseph","state":"VT","year":2019,"type":"closed","note":""},{"name":"Lyme Academy College of Fine Arts","state":"CT","year":2019,"type":"closed","note":"degree programs ended"},{"name":"Marlboro College","state":"VT","year":2020,"type":"merged","note":"→ Emerson"},{"name":"Pine Manor College","state":"MA","year":2020,"type":"merged","note":"→ Boston College"},{"name":"Becker College","state":"MA","year":2021,"type":"closed","note":""},{"name":"New England Culinary Institute","state":"VT","year":2021,"type":"closed","note":""},{"name":"University of Bridgeport","state":"CT","year":2021,"type":"merged","note":"acquired by Goodwin"},{"name":"Bay State College","state":"MA","year":2023,"type":"closed","note":"accreditation withdrawn"},{"name":"Castleton · Northern Vermont · Vermont Tech","state":"VT","year":2023,"type":"merged","note":"→ Vermont State University"},{"name":"12 Connecticut community colleges","state":"CT","year":2023,"type":"merged","note":"→ CT State"},{"name":"Granite State College","state":"NH","year":2023,"type":"merged","note":"→ UNH"},{"name":"Goddard College","state":"VT","year":2024,"type":"closed","note":"220 students at closure"},{"name":"Magdalen College","state":"NH","year":2024,"type":"closed","note":"≈60 students"},{"name":"Eastern Nazarene College","state":"MA","year":2025,"type":"closed","note":"announced 2024"},{"name":"Sterling College","state":"VT","year":2026,"type":"closed","note":""},{"name":"Anna Maria College","state":"MA","year":2026,"type":"closed","note":""},{"name":"Hampshire College","state":"MA","year":2026,"type":"closed","note":"closing announced Apr 2026"}],"headlineStats":[{"n":"−10.0%","l":"<b>New England high-school graduates</b>, class of 2025 (169,748) to 2041 (152,747), WICHE projection; −11.9% from the 2013 peak"},{"n":"32","l":"<b>New England four-year colleges closed or merged</b> in the past decade, 12 of them since 2020 (Boston Fed, Nov 2025)"}],"text":{"prose-wiche":["WICHE converts births into graduates using observed grade-to-grade progression, so its curve is the birth record with an 18-year delay and a graduation rate applied. The class of 2025 — the 2007 birth cohort — is the projected high-water mark at <strong>3.86 million</strong>. By 2041 the projection is <strong>3.37 million, 12.5% lower</strong>.","Hold the immediate college-going rate at today's roughly 62% and WICHE's arithmetic yields about <strong>300,000 fewer first-time students a year</strong> by 2041. The notch at 2038 is the pandemic birth trough of 2020; the bump in 2039 is the 2021 rebound. The South is essentially flat (−3%); the Northeast, Midwest and West carry the loss."],"prose-ne":["Measured from 2007, New England's births have fallen about as much as the nation's — <strong>−16.0% versus −16.7%</strong> through 2023. What sets the region apart is that it reached the edge first and from a lower base. Six-state births in this series peaked in <strong>2003 at 171,103</strong>, four years before the national peak, and its graduating classes topped out in <strong>2013</strong>, twelve years before the country's.","Vermont and Rhode Island have lost more than a fifth of their births since 2007. Vermont graduated 8,547 students in 2010; WICHE projects <strong>4,921 in 2041, a 42% decline</strong>. All six states sit among the eleven lowest total fertility rates in the country, so nothing in the pipeline points to a rebound.","And New England does not live on its own teenagers. Only <strong>49% of students at its four-year colleges are in-state</strong>, the lowest share of any U.S. region (College Board, 2022). Its biggest feeder, New York, is projected to lose <strong>27%</strong> of its graduates by 2041; Pennsylvania, 15%."],"prose-closures":["The Federal Reserve Bank of Boston counts <strong>32 New England colleges offering four-year degrees that closed or merged in the past decade</strong> — 12 in Massachusetts, 11 in Vermont, which has nine four-year institutions left. Most were small, private, tuition-dependent and rural or suburban: exactly the profile most exposed to a thinner pool of 18-year-olds.","The stakes are regional. New England's colleges enroll more than 1.1 million students and employ about 4% of the workforce, more than twice the national share and near 10% in some rural areas."],"method":["<strong>Births</strong> are NCHS final natality counts (2025 is provisional, 99.95% of records). State births 2002–2023 are taken from the WICHE projections dataset, which carries NCHS finals and was checked against published U.S. totals; 2024 state counts are NCHS finals via March of Dimes PeriStats. <strong>“Turns 18”</strong> is birth year + 18 and ignores migration, mortality and grade retention, which shift totals by a few percent but not the shape. <strong>High-school graduates</strong> are WICHE 11th-edition grand totals (public + private); classes through 2021 are reported, 2022–2023 mix reported and estimated values, 2024 onward are projections. State total fertility rates for 2024 are transcribed from NCHS final-data reports via a secondary table and should be treated as ±0.01. The closure list is illustrative, not exhaustive, and includes public-system consolidations; the Boston Fed's count of 32 uses its own definition."],"src-pipeline":"Source: CDC/NCHS, National Vital Statistics System — final births 2000–2024; <i>Births: Provisional Data for 2025</i>. New England totals are the sum of six states (2002–2024).","src-wiche":"Source: Western Interstate Commission for Higher Education, <i>Knocking at the College Door: Projections of High School Graduates</i>, 2024, www.wiche.edu/knocking. Y-axis does not start at zero.","src-wne":"Source: WICHE, <i>Knocking at the College Door</i>, 2024 — sum of six state grand totals. Y-axis does not start at zero.","src-ne":"Source: CDC/NCHS final natality data via WICHE dataset (2002–2023) and March of Dimes PeriStats (2024); U.S. 2025 provisional.","h-wstates":"Projected change in high-school graduates, class of 2025 → 2041","p-wstates":"New England in orange; feeder states and U.S. regions in gray for reference.","src-wstates":"Source: WICHE, <i>Knocking at the College Door</i>, 2024; changes computed from the projections dataset.","h-tfr":"Total fertility rate, 2024","p-tfr":"Births per woman. The dotted rule marks replacement level, 2.1 — last reached nationally in 2007.","src-tfr":"Source: NCHS, <i>Births: Final Data for 2024</i>, via secondary transcription; national ranks derived.","src-closures":"Sources: NECHE list of merged, closed and previously accredited institutions; Federal Reserve Bank of Boston; Inside Higher Ed; Higher Ed Dive; VTDigger; Vermont Public."},"findings":[{"n":"+80 / year","t":"Additional college closures nationally if enrollment fell an abrupt 15% — more than double the baseline rate. A gradual 15% decline adds about 8% (≈5 a year).","src":"Kelchen, Ritter & Webber, Federal Reserve Bank of Philadelphia, Dec 2024"},{"n":"442 of ≈1,700","t":"Private nonprofit four-year colleges judged at risk of closing or merging within ten years — 26%, enrolling about 670,000 students.","src":"Huron Consulting, Apr 2026, via Hechinger Report / Vermont Public"},{"n":"62.8%","t":"Share of 2024 U.S. high-school graduates enrolled in college that October. The rate was near 70% in 2016 — so the pool is shrinking and a smaller share of it is showing up.","src":"Bureau of Labor Statistics; Hechinger Report"},{"n":"−15%","t":"U.S. undergraduate enrollment, fall 2010 (18.08M) to fall 2022 (15.40M) — a decline that happened while 18-year-old cohorts were still growing.","src":"NCES Digest of Education Statistics 2023, Table 303.70"},{"n":"−7.4%","t":"Total fall enrollment in CT, ME, MA, RI and VT, 2010 (910,225) to 2022 (842,500). New Hampshire is excluded: its count is dominated by one university’s national online enrollment.","src":"NCES Digest 2023, Table 304.10; calculation"},{"n":"$62,990","t":"Average published annual price at a New England private four-year college — the sector where almost every closure above occurred.","src":"Federal Reserve Bank of Boston, Nov 2025"}],"sources":["CDC/NCHS — <a href=\"https://www.cdc.gov/nchs/nvss/births.htm\">National Vital Statistics System, births</a>; <a href=\"https://www.cdc.gov/nchs/pressroom/releases/20260409.html\">Births: Provisional Data for 2025</a>; <a href=\"https://www.cdc.gov/nchs/data/nvsr/nvsr74/nvsr74-1.pdf\">Births: Final Data for 2023 (NVSR 74-1)</a>.","Western Interstate Commission for Higher Education, <i>Knocking at the College Door: Projections of High School Graduates</i>, 2024, <a href=\"https://www.wiche.edu/knocking\">www.wiche.edu/knocking</a> (report and projections dataset).","<a href=\"https://www.marchofdimes.org/peristats/\">March of Dimes PeriStats</a> — 2024 state births and fertility, from NCHS final natality data.","Federal Reserve Bank of Boston, <a href=\"https://www.bostonfed.org/news-and-events/news/2025/11/colleges-close-increasing-new-england-higher-education-demographic-trends-community-economic-impact.aspx\">“As colleges close…”</a>, Nov 2025.","NECHE, <a href=\"https://www.neche.org/merged-closed-and-previously-accredited-institutions/\">Merged, closed and previously accredited institutions</a>.","Kelchen, Ritter & Webber, “Predicting College Closures and Financial Distress,” Federal Reserve Bank of Philadelphia working paper, Dec 2024 (<a href=\"https://www.highereddive.com/news/college-closures-demographic-cliff-forecast-philly-fed/734650/\">summary</a>).","College Board, <a href=\"https://highered.collegeboard.org/recruitment-admissions/policies-research/beyond-your-campus/state-migration\">State migration of college students</a>; NCES Digest 2023, Tables <a href=\"https://nces.ed.gov/programs/digest/d23/tables/dt23_303.70.asp\">303.70</a> and <a href=\"https://nces.ed.gov/programs/digest/d23/tables/dt23_304.10.asp\">304.10</a>; BLS, <a href=\"https://www.bls.gov/news.release/hsgec.nr0.htm\">College Enrollment and Work Activity of Recent High School Graduates</a>.","<a href=\"https://www.vermontpublic.org/local-news/2026-04-13/more-than-a-quarter-of-private-colleges-are-at-risk-of-closing\">Vermont Public / Hechinger Report</a>, Apr 2026 (Huron analysis); Inside Higher Ed; Higher Ed Dive.","Compiled 19 September 2026."]}/*END*/;
+
+/* ---------- helpers ---------- */
+const $=(s,e=document)=>e.querySelector(s);
+const NS='http://www.w3.org/2000/svg';
+function S(tag,attrs={},parent){const e=document.createElementNS(NS,tag);for(const k in attrs){if(k==='text')e.textContent=attrs[k];else e.setAttribute(k,attrs[k]);}if(parent)parent.appendChild(e);return e;}
+const lin=(d0,d1,r0,r1)=>v=>r0+(v-d0)/(d1-d0)*(r1-r0);
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const fmtM=n=>(n/1e6).toFixed(2)+'M';
+const pct=(a,b)=>(a/b-1)*100;
+const sp=(p,d=1)=>(p>0?'+':p<0?'−':'')+Math.abs(p).toFixed(d)+'%';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tip=$('#tip');
+function showTip(html,cx,cy){tip.innerHTML=html;tip.hidden=false;const r=tip.getBoundingClientRect();let x=cx+14,y=cy-r.height-12;if(x+r.width>innerWidth-8)x=cx-r.width-14;if(x<8)x=8;if(y<8)y=cy+16;tip.style.left=x+'px';tip.style.top=y+'px';}
+function hideTip(){tip.hidden=true;}
+function table(el,head,rows){const d=document.createElement('div');d.className='tscroll';d.innerHTML='<table><thead><tr>'+head.map(h=>`<th>${esc(h)}</th>`).join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>`<td>${c==null?'–':esc(c)}</td>`).join('')+'</tr>').join('')+'</tbody></table>';el.appendChild(d);}
+const entries=o=>Object.keys(o).map(Number).sort((a,b)=>a-b).filter(k=>o[k]!=null).map(k=>[k,o[k]]);
+
+/* ---------- generic line chart ---------- */
+function lineChart(el,cfg){
+  const api={mark:null};
+  function render(){
+    const W=Math.max(280,el.clientWidth),narrow=W<560;
+    const H=cfg.height?cfg.height(W):(narrow?300:400);
+    const m=Object.assign({t:26,r:narrow?16:28,b:cfg.xSub?52:32,l:narrow?40:52},cfg.margin?cfg.margin(W):{});
+    el.innerHTML='';
+    const svg=S('svg',{width:W,height:H,viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':cfg.label||''},el);
+    const x=lin(cfg.x[0],cfg.x[1],m.l,W-m.r),y=lin(cfg.y[0],cfg.y[1],H-m.b,m.t);
+    (cfg.bands||[]).forEach(b=>{
+      S('rect',{x:x(b.x0),y:m.t-10,width:x(b.x1)-x(b.x0),height:H-m.b-m.t+10,style:'fill:var(--band)'},svg);
+      S('line',{x1:x(b.x0),x2:x(b.x0),y1:m.t-10,y2:H-m.b,style:'stroke:var(--band-edge);stroke-width:1.5'},svg);
+      if(b.label)S('text',{x:x(b.x0)+7,y:m.t+2,class:'lbl',text:narrow&&b.short?b.short:b.label},svg);
+    });
+    cfg.yTicks.forEach(t=>{
+      S('line',{x1:m.l,x2:W-m.r,y1:y(t),y2:y(t),style:`stroke:var(${t===cfg.baseline?'--axis':'--grid'});stroke-width:1`},svg);
+      S('text',{x:m.l-8,y:y(t)+4,'text-anchor':'end',text:cfg.yFmt(t)},svg);
+    });
+    let xt=cfg.xTicks;const maxT=Math.floor((W-m.l-m.r)/(cfg.xSub?58:44));
+    if(xt.length>maxT){const step=Math.ceil(xt.length/maxT);xt=xt.filter((_,i)=>(xt.length-1-i)%step===0);}
+    xt.forEach(t=>{
+      S('line',{x1:x(t),x2:x(t),y1:H-m.b,y2:H-m.b+5,style:'stroke:var(--axis)'},svg);
+      S('text',{x:x(t),y:H-m.b+18,'text-anchor':'middle',text:t},svg);
+      if(cfg.xSub)S('text',{x:x(t),y:H-m.b+33,'text-anchor':'middle',class:'lbl',text:cfg.xSub(t)},svg);
+    });
+    if(cfg.xSub){S('text',{x:m.l-8,y:H-m.b+18,'text-anchor':'end',text:narrow?'':'born'},svg);S('text',{x:m.l-8,y:H-m.b+33,'text-anchor':'end',class:'lbl',text:narrow?'':'age 18'},svg);}
+    cfg.series.forEach(s=>{
+      if(!s.pts.length)return;
+      const d=s.pts.map((p,i)=>(i?'L':'M')+x(p[0]).toFixed(1)+' '+y(p[1]).toFixed(1)).join('');
+      S('path',{d,style:`fill:none;stroke:var(${s.color});stroke-width:${s.width||2};stroke-linejoin:round;stroke-linecap:round;${s.dash?'stroke-dasharray:5 4':''}`},svg);
+      if(s.dots)s.pts.forEach(p=>S('circle',{cx:x(p[0]),cy:y(p[1]),r:2.6,style:`fill:var(${s.color});stroke:var(--surface);stroke-width:1.5`},svg));
+    });
+    (cfg.notes||[]).forEach(n=>{
+      if(narrow&&n.wideOnly)return;
+      const px=x(n.x),py=y(n.y);
+      S('circle',{cx:px,cy:py,r:4.5,style:`fill:var(${n.color||'--s1'});stroke:var(--surface);stroke-width:2`},svg);
+      const lines=[].concat(n.text);
+      lines.forEach((t,i)=>S('text',{x:px+(n.dx||0),y:py+(n.dy||-14)+i*15,'text-anchor':n.anchor||'middle',class:i?'lbl':'strong',text:t},svg));
+    });
+    const gm=S('g',{},svg),gh=S('g',{},svg);
+    api.drawMark=()=>{gm.innerHTML='';if(api.mark==null)return;const s=cfg.series[0],p=s.pts.find(p=>p[0]===api.mark);if(!p)return;
+      S('line',{x1:x(p[0]),x2:x(p[0]),y1:m.t-10,y2:H-m.b,style:'stroke:var(--s2);stroke-width:1.5'},gm);
+      S('circle',{cx:x(p[0]),cy:y(p[1]),r:6,style:'fill:var(--s2);stroke:var(--surface);stroke-width:2'},gm);};
+    api.drawMark();
+    const xs=[...new Set(cfg.series.flatMap(s=>s.pts.map(p=>p[0])))].sort((a,b)=>a-b);
+    const hit=S('rect',{x:m.l,y:m.t-10,width:W-m.l-m.r,height:H-m.b-m.t+10,style:'fill:transparent;cursor:crosshair'},svg);
+    function move(ev){
+      const r=svg.getBoundingClientRect(),px=ev.clientX-r.left;
+      let best=xs[0];xs.forEach(v=>{if(Math.abs(x(v)-px)<Math.abs(x(best)-px))best=v;});
+      gh.innerHTML='';
+      S('line',{x1:x(best),x2:x(best),y1:m.t-10,y2:H-m.b,style:'stroke:var(--ink2);stroke-width:1'},gh);
+      let rows='';
+      cfg.series.forEach(s=>{const p=s.pts.find(p=>p[0]===best);if(!p||s.skipTip&&s.skipTip(best))return;
+        S('circle',{cx:x(best),cy:y(p[1]),r:4.5,style:`fill:var(${s.color});stroke:var(--surface);stroke-width:2`},gh);
+        rows+=`<div class="r"><span><i style="--c:var(${s.color})"></i>${esc(s.name)}</span><span>${cfg.tipFmt?cfg.tipFmt(p[1],s,best):fmt(p[1])}</span></div>`;});
+      showTip(`<b>${cfg.tipTitle?cfg.tipTitle(best):best}</b>${rows}${cfg.tipExtra?cfg.tipExtra(best):''}`,ev.clientX,ev.clientY);
+      if(cfg.onHover)cfg.onHover(best);
+    }
+    hit.addEventListener('pointermove',move);hit.addEventListener('pointerdown',move);
+    hit.addEventListener('pointerleave',()=>{gh.innerHTML='';hideTip();});
+  }
+  render();new ResizeObserver(()=>render()).observe(el);
+  api.setMark=v=>{api.mark=v;api.drawMark&&api.drawMark();};
+  return api;
+}
+
+/* ---------- html bar list ---------- */
+function barList(el,rows,o){
+  const lo=Math.min(0,...rows.map(r=>r.v),o.rule?.v??0),hi=Math.max(0,...rows.map(r=>r.v),o.rule?.v??0);
+  const padL=lo<0?0.2:0,padR=hi>0?0.16:0;const span=(hi-lo)||1;
+  const pos=v=>((v-lo)/span*(1-padL-padR)+padL)*100;
+  el.innerHTML='';
+  rows.forEach(r=>{
+    const n=document.createElement('div');n.className='name'+(r.hl?' hl':'');n.textContent=r.name;el.appendChild(n);
+    const t=document.createElement('div');t.className='track';t.tabIndex=0;
+    const a=pos(Math.min(0,r.v)),b=pos(Math.max(0,r.v));
+    t.innerHTML=`<span class="zero" style="left:${pos(0)}%"></span>`+(o.rule?`<span class="rule" style="left:${pos(o.rule.v)}%"></span>`:'')+
+      `<span class="bar${r.v<0?' neg':''}" style="left:${a}%;width:${Math.max(b-a,.4)}%;--c:var(${r.hl?o.color:'--ref'})"></span>`+
+      (r.v<0?`<span class="val" style="right:${100-a+1.2}%">${o.fmt(r.v)}</span>`:`<span class="val" style="left:${b+1.2}%">${o.fmt(r.v)}</span>`);
+    const show=ev=>{const bx=t.getBoundingClientRect();showTip(`<b>${esc(r.name)}</b>${r.tip||o.fmt(r.v)}`,ev.clientX??bx.left+bx.width/2,ev.clientY??bx.top);};
+    t.addEventListener('pointermove',show);t.addEventListener('focus',show);t.addEventListener('pointerleave',hideTip);t.addEventListener('blur',hideTip);
+    el.appendChild(t);
+  });
+}
+
+/* ---------- build ---------- */
+function build(){
+  const NE=['CT','ME','MA','NH','RI','VT'];
+  const usB=entries(D.usBirths);const usMap=D.usBirths;
+  const lastBY=usB[usB.length-1][0],lastB=usB[usB.length-1][1];
+  const peakY=2007,peakB=usMap[peakY];
+  const neTotal={};
+  Object.keys(usMap).forEach(yr=>{if(NE.every(s=>D.neBirths[s]&&D.neBirths[s][yr]!=null))neTotal[yr]=NE.reduce((a,s)=>a+D.neBirths[s][yr],0);});
+  const neE=entries(neTotal);const neLast=neE[neE.length-1];
+  const V={lastBirthYear:lastBY,lastEntryYear:lastBY+18,usDropPct:sp(pct(lastB,peakB))};
+  document.querySelectorAll('[data-v]').forEach(e=>e.textContent=V[e.dataset.v]??'');
+
+  /* headline stats */
+  const st=[
+    {n:sp(pct(lastB,peakB)),l:`<b>U.S. births</b>, ${peakY} peak (${fmtM(peakB)}) to ${lastBY}${D.usBirthsProvisional&&D.usBirthsProvisional.includes(lastBY)?' provisional':''} (${fmtM(lastB)})`},
+    {n:sp(pct(neLast[1],neTotal[peakY])),l:`<b>New England births</b>, ${peakY} (${fmt(neTotal[peakY])}) to ${neLast[0]} (${fmt(neLast[1])})`},
+    ...(D.headlineStats||[])
+  ];
+  $('#stats').innerHTML=st.map(s=>`<div class="stat"><div class="n">${s.n}</div><div class="l">${s.l}</div></div>`).join('');
+
+  /* pipeline */
+  const y0=3.4e6,y1=4.4e6;
+  const pipe=lineChart($('#c-pipeline'),{
+    label:'Line chart of U.S. births by year with the year each cohort turns 18',
+    x:[usB[0][0],lastBY],y:[y0,y1],yTicks:[3.4e6,3.6e6,3.8e6,4.0e6,4.2e6,4.4e6],yFmt:t=>(t/1e6).toFixed(1)+'M',
+    xTicks:usB.map(p=>p[0]),xSub:t=>t+18,
+    bands:[{x0:2008,x1:lastBY,label:`Already born: the entering classes of 2026 – ${lastBY+18}`,short:`Classes of 2026 – ${lastBY+18}`}],
+    series:[{name:'Births',color:'--s1',pts:usB,width:2.5}],
+    notes:[{x:peakY,y:peakB,text:[`${peakY} peak · ${fmtM(peakB)}`,'freshmen of fall 2025'],anchor:'end',dx:-10,dy:-26},
+           {x:lastBY,y:lastB,text:[fmtM(lastB)],anchor:'end',dx:-4,dy:22}],
+    tipTitle:b=>`Born ${b} · age 18 in ${b+18}`,
+    tipFmt:v=>fmt(v),
+    tipExtra:b=>`<div class="r"><span>vs ${peakY} peak</span><span>${sp(pct(usMap[b],peakB))}</span></div>`+(neTotal[b]?`<div class="r"><span>New England</span><span>${fmt(neTotal[b])}</span></div>`:''),
+  });
+  const sl=$('#cohort');sl.min=peakY+18;sl.max=lastBY+18;
+  function setCohort(ey){
+    const by=ey-18,b=usMap[by];$('#cohort-out').textContent=ey;pipe.setMark(by);
+    const ne=neTotal[by];
+    $('#readout').innerHTML=
+      `<div><span class="k">Born</span><span class="v">${by}</span><span class="s">graduates high school ≈ spring ${ey}</span></div>`+
+      `<div><span class="k">U.S. births</span><span class="v">${fmt(b)}</span><span class="s">${by===peakY?'the peak cohort':sp(pct(b,peakB))+' vs the '+peakY+' cohort'}</span></div>`+
+      `<div><span class="k">Fewer 18-year-olds</span><span class="v">${by===peakY?'—':fmt(peakB-b)}</span><span class="s">than the class entering fall ${peakY+18}, before migration &amp; mortality</span></div>`+
+      (ne?`<div><span class="k">New England births</span><span class="v">${fmt(ne)}</span><span class="s">${by===peakY?'six-state total':sp(pct(ne,neTotal[peakY]))+' vs '+peakY}</span></div>`:'');
+  }
+  sl.value=Math.min(D.defaultCohort||2037,lastBY+18);setCohort(+sl.value);
+  sl.addEventListener('input',()=>setCohort(+sl.value));
+  table($('#t-pipeline'),['Birth year','Turns 18','U.S. births','vs 2007','U.S. TFR','New England births'],
+    usB.map(([yr,b])=>[yr,yr+18,fmt(b),sp(pct(b,peakB)),D.usTFR&&D.usTFR[yr]!=null?D.usTFR[yr].toFixed(D.tfrDigits||3):null,neTotal[yr]?fmt(neTotal[yr]):null]));
+
+  /* wiche charts */
+  function wicheChart(cid,tid,W_,step,unit){
+    const wa=W_.actual,wp=W_.projected,wall=wa.concat(wp);
+    const wmin=Math.min(...wall.map(p=>p[1])),wmax=Math.max(...wall.map(p=>p[1]));
+    const wy0=Math.floor(wmin/step)*step,wy1=Math.ceil(wmax/step)*step;const wt=[];for(let t=wy0;t<=wy1+1;t+=step)wt.push(t);
+    const wx0=wall[0][0],wx1=wall[wall.length-1][0];const wxt=[];for(let t=wx0;t<=wx1;t++)wxt.push(t);
+    const peakW=wall.reduce((a,p)=>p[1]>a[1]?p:a),endW=wall[wall.length-1];
+    const f=unit==='M'?fmtM:fmt;
+    lineChart($(cid),{
+      label:'Line chart of high school graduates, reported and projected',
+      x:[wx0,wx1],y:[wy0,wy1],yTicks:wt,yFmt:t=>unit==='M'?(t/1e6).toFixed(1)+'M':(t/1e3)+'k',xTicks:wxt,
+      series:[{name:'Reported',color:'--s1',pts:wa,width:2.5},
+              {name:'Projected',color:'--s2',pts:[wa[wa.length-1]].concat(wp),dash:true,width:2.5,skipTip:v=>v===wa[wa.length-1][0]}],
+      notes:[{x:peakW[0],y:peakW[1],text:[`${peakW[0]} peak · ${f(peakW[1])}`],color:wa.includes(peakW)?'--s1':'--s2',dy:-14},
+             {x:endW[0],y:endW[1],text:[`${endW[0]} · ${f(endW[1])}`,sp(pct(endW[1],peakW[1]))+' from peak'],color:'--s2',anchor:'end',dx:-2,dy:26}],
+      tipTitle:v=>`Class of ${v}`,
+      tipExtra:v=>{const p=wall.find(p=>p[0]===v);return p?`<div class="r"><span>vs ${peakW[0]} peak</span><span>${sp(pct(p[1],peakW[1]))}</span></div>`:'';}
+    });
+    table($(tid),['Class of','Graduates','Status','vs peak'],wall.map(p=>[p[0],fmt(p[1]),wa.includes(p)?'Reported':'Projected',sp(pct(p[1],peakW[1]))]));
+  }
+  wicheChart('#c-wiche','#t-wiche',D.wiche,2e5,'M');
+  wicheChart('#c-wne','#t-wne',D.wicheNE,5e3,'k');
+
+  /* small multiples */
+  const idx=o=>entries(o).filter(p=>p[0]>=D.indexFrom).map(p=>[p[0],p[1]/o[peakY]*100]);
+  const usIdx=idx(usMap);
+  const panels=[{name:'New England',o:neTotal}].concat(NE.map(s=>({name:D.stateNames[s],o:D.neBirths[s]})));
+  const allIdx=panels.flatMap(p=>idx(p.o).map(q=>q[1])).concat(usIdx.map(q=>q[1]));
+  const my0=Math.floor(Math.min(...allIdx)/10)*10,my1=Math.ceil(Math.max(...allIdx)/10)*10;const mt=[];for(let t=my0;t<=my1;t+=10)mt.push(t);
+  const mwrap=$('#c-multiples');
+  panels.forEach(p=>{
+    const pts=idx(p.o),last=pts[pts.length-1];
+    const d=document.createElement('div');d.className='multi';
+    d.innerHTML=`<h3>${esc(p.name)} <span>${fmt(p.o[peakY])} → ${fmt(p.o[last[0]])}</span></h3><div class="chart"></div>`;mwrap.appendChild(d);
+    lineChart($('.chart',d),{label:`${p.name} births indexed to 2007`,height:()=>170,margin:()=>({t:14,r:50,b:24,l:30}),
+      x:[D.indexFrom,lastBY],y:[my0,my1],yTicks:mt,baseline:100,yFmt:t=>t,xTicks:[D.indexFrom,2007,2015,lastBY].filter((v,i,a)=>a.indexOf(v)===i),
+      series:[{name:'United States',color:'--ref',pts:usIdx,width:1.5},{name:p.name,color:'--s1',pts,width:2.25}],
+      notes:[{x:last[0],y:last[1],text:[sp(last[1]-100,0)],anchor:'start',dx:8,dy:4}],
+      tipFmt:(v,s,yr)=>`${v.toFixed(1)} · ${fmt(s.name==='United States'?usMap[yr]:p.o[yr])}`});
+  });
+  const yrs=Object.keys(usMap).map(Number).filter(y=>y>=D.indexFrom).sort();
+  table($('#t-multiples'),['Year','US'].concat(NE,['New England']),yrs.map(y=>[y,fmt(usMap[y])].concat(NE.map(s=>D.neBirths[s][y]!=null?fmt(D.neBirths[s][y]):null),[neTotal[y]?fmt(neTotal[y]):null])));
+
+  /* wiche by state */
+  const ws=D.wicheStates.slice().sort((a,b)=>a.pct-b.pct);
+  barList($('#c-wstates'),ws.map(r=>({name:r.name,v:r.pct,hl:!r.ref,tip:r.from!=null?`<div class="r"><span>${r.fromLabel||'From'}</span><span>${fmt(r.from)}</span></div><div class="r"><span>${r.toLabel||'To'}</span><span>${fmt(r.to)}</span></div><div class="r"><span>Change</span><span>${sp(r.pct,0)}</span></div>`:sp(r.pct,0)})),{color:'--s2',fmt:v=>sp(v,0)});
+  table($('#t-wstates'),['Area','From','To','Change'],ws.map(r=>[r.name,r.from!=null?fmt(r.from):null,r.to!=null?fmt(r.to):null,sp(r.pct,0)]));
+
+  /* tfr */
+  const tf=D.tfr.slice().sort((a,b)=>a.v-b.v);
+  barList($('#c-tfr'),tf.map(r=>({name:r.name+(r.rank?` (${r.rank})`:''),v:r.v,hl:!r.ref,tip:`<div class="r"><span>${D.tfrUnit}</span><span>${r.v.toFixed(2)}</span></div>`+(r.rank?`<div class="r"><span>National rank</span><span>${r.rank}</span></div>`:'')})),{color:'--s1',fmt:v=>v.toFixed(2),rule:D.tfrRule});
+  table($('#t-tfr'),['Area',D.tfrUnit,'Rank'],tf.map(r=>[r.name,r.v.toFixed(2),r.rank||null]));
+
+  /* closures */
+  const cy={};D.closures.forEach(c=>(cy[c.year]=cy[c.year]||[]).push(c));
+  $('#c-closures').innerHTML=Object.keys(cy).sort().map(y=>`<div class="yr">${y}<small>${cy[y].length}</small></div><div class="row">`+
+    cy[y].sort((a,b)=>a.type.localeCompare(b.type)||a.name.localeCompare(b.name)).map(c=>`<span class="chipx ${c.type==='merged'?'m':''}" style="--c:var(${c.type==='merged'?'--s1':'--s2'})"><i></i>${esc(c.name)} <small>${c.state}</small>${c.note?` <em>${esc(c.note)}</em>`:''}</span>`).join('')+'</div>').join('');
+
+  /* text blocks */
+  ['prose-wiche','prose-ne','prose-closures','method'].forEach(id=>{$('#'+id).innerHTML=(D.text[id]||[]).map(t=>`<p>${t}</p>`).join('');});
+  ['src-pipeline','src-wiche','src-wne','src-ne','src-wstates','src-tfr','src-closures','p-wstates','p-tfr','h-wstates','h-tfr'].forEach(id=>{if(D.text[id])$('#'+id).innerHTML=D.text[id];});
+  $('#findings').innerHTML=(D.findings||[]).map(f=>`<div class="finding"><div class="n">${f.n}</div><p>${f.t}</p><cite>${f.src}</cite></div>`).join('');
+  $('#sources').innerHTML=D.sources.map(s=>`<li>${s}</li>`).join('');
+}
+build();
+</script>
+
+</body></html>
